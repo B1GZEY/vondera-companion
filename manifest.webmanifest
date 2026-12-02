@@ -1,0 +1,16 @@
+{
+  "name": "Vondera Companion — مساعد السيلز",
+  "short_name": "Vondera Sales",
+  "description": "مساعد مبيعات فونديرا التفاعلي: الأسعار 2026، حاسبة الخصم والـ ROI، المنافسين، الملفات الرسمية، وVPal.",
+  "start_url": "/dist/Vondera_Companion.html",
+  "display": "standalone",
+  "background_color": "#111116",
+  "theme_color": "#5900FF",
+  "icons": [
+    {
+      "src": "/assets/brand/vondera-appstore-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

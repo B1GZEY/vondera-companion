@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vondera Companion — مساعد السيلز التفاعلي لفريق فونديرا</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="/assets/brand/vondera-appstore-logo.png" />
+  <style>
+    @font-face {
+      font-family: "SaudiaSans";
+      src: url("/assets/brand/saudia-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "SaudiaSans";
+      src: url("/assets/brand/saudia-SemiBold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    :root {
+      --bg: #111116;
+      --surface: #181820;
+      --surface-hi: #21212b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(167, 139, 250, 0.34);
+      --text: #f3f2f7;
+      --muted: #9b99ab;
+      --accent: #6d28d9;
+      --accent-hi: #8b5cf6;
+      --mint: #10b981;
+      --amber: #f59e0b;
+    }
+    body.light {
+      --bg: #f7f5fa;
+      --surface: #ffffff;
+      --surface-hi: #f0ecf7;
+      --border: rgba(24, 24, 32, 0.09);
+      --border-hi: rgba(89, 0, 255, 0.28);
+      --text: #181820;
+      --muted: #5c5a6e;
+      --accent: #5900ff;
+      --accent-hi: #6d28d9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "SaudiaSans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    .brand-title { font-size: 18px; font-weight: 700; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 10px 16px; border-radius: 12px; font-family: inherit; font-size: 13.5px;
+      font-weight: 700; text-decoration: none; cursor: pointer;
+      transition: background-color 0.16s, border-color 0.16s, transform 0.14s;
+    }
+    .btn:hover { background: var(--surface-hi); border-color: var(--border-hi); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); border-color: transparent; color: #fff; }
+    .btn.primary:hover { background: var(--accent-hi); }
+    .btn.sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+
+    .hero {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px;
+      align-items: center; padding: 44px 0 36px;
+    }
+    @media (max-width: 780px) { .hero { grid-template-columns: 1fr; text-align: center; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: rgba(109, 40, 217, 0.16); border: 1px solid var(--border-hi);
+      color: #c4b5fd; margin-bottom: 14px;
+    }
+    body.light .pill { color: #5900ff; background: rgba(89, 0, 255, 0.08); }
+    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.25; margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 15.5px; margin-bottom: 24px; max-width: 560px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 780px) { .cta-row { justify-content: center; } .lead { margin-inline: auto; } }
+
+    .mascot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .mascot-speech {
+      background: var(--surface-hi); border: 1px solid var(--border-hi);
+      padding: 9px 14px; border-radius: 14px; font-size: 13px; font-weight: 600;
+      text-align: center; min-height: 44px; display: flex; align-items: center;
+    }
+    .vpal-stage { width: 156px; height: 156px; cursor: pointer; }
+    .vpal-stage svg { transition: transform 0.25s ease; }
+    .vpal-stage.super svg { transform: rotate(-18deg) translateY(-8px); }
+    .vpal-stage.super .v-cape { opacity: 1 !important; }
+    .vpal-stage.hop svg { transform: translateY(-12px) scale(1.04); }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .chip {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      padding: 5px 11px; border-radius: 99px; font-family: inherit; font-size: 12px;
+      font-weight: 600; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--border-hi); background: var(--surface-hi); }
+
+    .section-title { font-size: 19px; font-weight: 700; margin: 28px 0 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 780px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .card-desc { font-size: 13px; color: var(--muted); }
+    code {
+      background: var(--surface-hi); border: 1px solid var(--border);
+      padding: 2px 7px; border-radius: 7px; font-size: 12px; direction: ltr; display: inline-block;
+    }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="/assets/brand/vondera-appstore-logo.png" alt="Vondera" />
+        <div>
+          <div class="brand-title">Vondera Companion</div>
+          <div class="brand-sub">مساعد السيلز التفاعلي · إصدار التيم 2026</div>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button class="btn sm" onclick="document.body.classList.toggle('light')">تبديل الإضاءة</button>
+        <a class="btn sm" href="https://github.com/B1GZEY/vondera-companion" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn primary sm" href="/dist/Vondera_Companion.html">تشغيل الآن</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="pill">محدّث بأسعار 2026 + تدقيق Qumra + 54 ملف رسمي</div>
+        <h1>كل أدوات فريق مبيعات فونديرا في نافذة واحدة سريعة</h1>
+        <p class="lead">
+          شغّل الأداة أونلاين فوراً من المتصفح أو ثبّتها على جهازك. فيها الأسعار الرسمية، حاسبة الخصم والـ ROI،
+          مقارنات المنافسين، إرسال واتساب فوري، و54 ملف عرض وبلاي بوك جاهزين مع شخصية <b>VPal</b> التفاعلية.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="/dist/Vondera_Companion.html">تشغيل الأداة أونلاين فوراً</a>
+          <a class="btn" href="https://github.com/B1GZEY/vondera-companion/releases/latest/download/Vondera_Companion_Team.zip">تحميل نسخة الديسكتوب (ZIP · 31 MB)</a>
+          <a class="btn" href="/dist/Vondera_Companion_Team.zip" download>تحميل مباشر (Vercel)</a>
+        </div>
+      </div>
+
+      <div class="mascot-card">
+        <div class="mascot-speech" id="vpal-msg">أهلاً يا تيم! جرب تضغط سوبرمان أو تشغّل الأداة فوراً</div>
+        <div class="vpal-stage" id="vpal-stage" onclick="doMove('super')">
+          <svg viewBox="0 0 124 130" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lv" x1="0.2" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#7C3AED"/><stop offset="52%" stop-color="#5900FF"/><stop offset="100%" stop-color="#3B00B3"/>
+              </linearGradient>
+              <linearGradient id="lb" x1="0.2" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#6D28D9"/><stop offset="100%" stop-color="#2E1065"/>
+              </linearGradient>
+              <linearGradient id="li" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#272736"/><stop offset="100%" stop-color="#14141D"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="62" cy="118" rx="25" ry="4.5" fill="#5900FF" opacity="0.22"/>
+            <path class="v-cape" d="M40 62 L14 96 C26 102, 46 98, 56 88 Z" fill="#EF4444" opacity="0"/>
+            <rect x="42" y="96" width="16" height="10" rx="5" fill="url(#li)"/>
+            <rect x="66" y="96" width="16" height="10" rx="5" fill="url(#li)"/>
+            <path d="M36 67 C26 69, 22 79, 25 87" fill="none" stroke="url(#lv)" stroke-width="10.5" stroke-linecap="round"/>
+            <circle cx="25" cy="88" r="5.2" fill="url(#li)"/>
+            <path d="M88 67 C98 69, 102 79, 99 87" fill="none" stroke="url(#lv)" stroke-width="10.5" stroke-linecap="round"/>
+            <circle cx="99" cy="88" r="5.2" fill="url(#li)"/>
+            <path d="M36 64 C36 57, 88 57, 88 64 L90 84 C90 95, 79 101, 62 101 C45 101, 34 95, 34 84 Z" fill="url(#lb)"/>
+            <g transform="translate(54.5, 70) scale(0.028)" opacity="0.92">
+              <path d="M344.295 431.957C307.799 495.184 216.559 495.184 180.063 431.957L12.8449 142.261C-23.6511 79.0341 21.969 0.000349096 94.9611 0.000342715L429.398 0.000313478C502.39 0.000307096 548.01 79.0342 511.513 142.261L344.295 431.957Z" fill="#A78BFA"/>
+              <circle cx="463.312" cy="239.688" r="210" fill="#FACC15"/>
+            </g>
+            <path d="M56.5 17.5 C56 12.5, 68 12.5, 67.5 17.5 L64 21.5 C63 23, 61 23, 60 21.5 Z" fill="#FACC15"/>
+            <rect x="20" y="30" width="8.5" height="18" rx="4.25" fill="url(#li)"/>
+            <rect x="95.5" y="30" width="8.5" height="18" rx="4.25" fill="url(#li)"/>
+            <rect x="26" y="18" width="72" height="44" rx="22" fill="url(#lv)"/>
+            <rect x="33" y="25" width="58" height="30" rx="15" fill="#141320"/>
+            <ellipse cx="49.5" cy="37.5" rx="5.2" ry="6.4" fill="#F8FAFC"/>
+            <circle cx="50" cy="38" r="3.2" fill="#0F0E17"/>
+            <circle cx="51.3" cy="36.3" r="1.3" fill="#FFFFFF"/>
+            <ellipse cx="74.5" cy="37.5" rx="5.2" ry="6.4" fill="#F8FAFC"/>
+            <circle cx="74" cy="38" r="3.2" fill="#0F0E17"/>
+            <circle cx="75.3" cy="36.3" r="1.3" fill="#FFFFFF"/>
+            <path d="M56 47 Q62 51.2 68 47" fill="none" stroke="#F8FAFC" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="chip-row">
+          <button class="chip" onclick="doMove('super')">سوبرمان</button>
+          <button class="chip" onclick="doMove('hop')">نطة سريعة</button>
+          <a class="chip" style="text-decoration:none;" href="/dist/Vondera_Companion.html">افتح الكامل</a>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">طريقة التشغيل حسب جهازك</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">1. من المتصفح (أي جهاز)</div>
+        <div class="card-desc">افتح <code>/dist/Vondera_Companion.html</code> من Chrome أو Edge، تقدر كمان تثبته كـ App من أيقونة التثبيت في شريط العنوان.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Windows / Mac (ديسكتوب)</div>
+        <div class="card-desc">فك ضغط الـ ZIP وشغّل <code>run_windows.bat</code> على ويندوز أو <code>run_mac.command</code> على ماك — هيفتح كنافذة تطبيق مستقلة.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">3. Linux (الوضع الشفاف الكامل)</div>
+        <div class="card-desc">شغّل <code>./install.sh</code> أو <code>./run_widget.sh</code> لتشغيل الأفاتار الطائر الشفاف فوق النوافذ + أيقونة الدوك.</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">إيه اللي جوه الأداة؟</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">الأسعار وحاسبة الخصم 2026</div>
+        <div class="card-desc">Launch (799 / سنوي 7,990)، Growth (999 / سنوي 9,990)، Scale (1,499 / سنوي 14,990) + تجهيز عرض فوري بالواتساب.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">المنافسين وتدقيق Qumra</div>
+        <div class="card-desc">ردود جاهزة بالمصري ضد Shopify وWooCommerce وSalla/Zid وWuilt وEasyOrders وQumra (تقرير الـ 10 تطبيقات).</div>
+      </div>
+      <div class="card">
+        <div class="card-title">تبويب «أدواتي» + 54 ملف رسمي</div>
+        <div class="card-desc">إرسال واتساب بدون حفظ الرقم، حاسبة توفير ROI، نوتة مكالمات، ومكتبة VPAL الرسمية بالكامل جاهزة للفتح والتحميل.</div>
+      </div>
+    </div>
+
+    <footer>
+      <span>Vondera Sales Companion · نسخة نظيفة وآمنة للتيم</span>
+      <span>GitHub + Vercel Auto-Deploy</span>
+    </footer>
+  </div>
+
+  <script>
+    function doMove(kind) {
+      const stage = document.getElementById('vpal-stage');
+      const msg = document.getElementById('vpal-msg');
+      stage.classList.remove('super', 'hop');
+      void stage.offsetWidth;
+      stage.classList.add(kind);
+      msg.innerText = kind === 'super'
+        ? 'سوبرمان السيلز وصل! دوس «تشغيل الأداة أونلاين فوراً»'
+        : 'جاهز نطير ونقفل ديل جديد النهاردة!';
+      setTimeout(() => stage.classList.remove('super', 'hop'), 2200);
+    }
+  </script>
+</body>
+</html>
